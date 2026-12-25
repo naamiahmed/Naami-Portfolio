@@ -21,7 +21,7 @@ import {
   Menu,
   MessageCircle,
   Moon,
-  Rocket,
+  // Rocket,
   Send,
   ShieldCheck,
   ShoppingBag,
@@ -31,7 +31,7 @@ import {
   Sun,
   TrendingUp,
   Users,
-  Wrench,
+  // Wrench,
   X,
   Github,
   Linkedin,
@@ -290,68 +290,68 @@ type ShowcaseProject = {
 };
 
 const showcaseProjects: ShowcaseProject[] = [
-  {
-    id: 'trektempo',
-    title: 'TrekTempo — Smart Travel & Booking App',
-    industry: 'Travel & Hospitality',
-    icon: Rocket,
-    gradient: 'from-sky-500/20 via-blue-500/10 to-transparent',
-    problem:
-      'Travelers struggled to plan trips within a set budget and find verified stays & local events in one place.',
-    solution:
-      'Built a cross-platform mobile & web experience for budget-based trip planning, accommodation booking, and event discovery.',
-    impact:
-      'Gives travel businesses a single place to showcase packages and capture bookings 24/7.',
-    tags: ['Mobile App', 'Web Dashboard', 'Booking Flow'],
-    shareUrl: 'https://github.com/naamiahmed/TrekTempo',
-    githubUrl: 'https://github.com/naamiahmed/TrekTempo',
-  },
-  {
-    id: 'busify',
-    title: 'Busify — Ticket Booking & Live Tracking',
-    industry: 'Transport & Ticketing',
-    icon: Clock,
-    gradient: 'from-orange-500/20 via-amber-500/10 to-transparent',
-    problem:
-      'Passengers had to book tickets manually and had no way to know where their bus was in real time.',
-    solution:
-      'Created an online seat-booking web platform paired with live bus location tracking and admin management.',
-    impact:
-      'Eliminates manual phone bookings and builds customer confidence with live updates.',
-    tags: ['Online Booking', 'Live Tracking', 'Admin Panel'],
-    shareUrl: 'https://github.com/naamiahmed/Busify',
-    githubUrl: 'https://github.com/naamiahmed/Busify',
-  },
-  {
-    id: 'cost-saver',
-    title: 'Automated Cloud Bill Reduction',
-    industry: 'Cost Optimization',
-    icon: ShieldCheck,
-    gradient: 'from-emerald-500/20 via-teal-500/10 to-transparent',
-    problem:
-      'Businesses were paying 24/7 cloud database charges even when nobody used their internal systems overnight.',
-    solution:
-      'Set up smart scheduled automation that safely turns idle servers off after hours and back on before work starts.',
-    impact:
-      'Cuts unnecessary monthly cloud bills automatically with zero manual effort.',
-    tags: ['Lower Bills', 'Auto-Schedule', 'AWS Cloud'],
-    shareUrl: `${window.location.origin}/services#showcase`,
-  },
-  {
-    id: 'fast-updates',
-    title: 'Zero-Downtime Auto Deployment',
-    industry: 'Reliability & Speed',
-    icon: Wrench,
-    gradient: 'from-purple-500/20 via-indigo-500/10 to-transparent',
-    problem:
-      'Manual website updates were slow, error-prone, and risked taking the business site offline.',
-    solution:
-      'Built an automated update pipeline that tests and publishes changes safely in the background.',
-    impact:
-      '70% faster updates—meaning new features and fixes reach customers quickly without downtime.',
-    tags: ['70% Faster', 'Zero Downtime', 'Auto-Backups'],
-    shareUrl: `${window.location.origin}/services#showcase`,
-  },
+  // {
+  //   id: 'trektempo',
+  //   title: 'TrekTempo — Smart Travel & Booking App',
+  //   industry: 'Travel & Hospitality',
+  //   icon: Rocket,
+  //   gradient: 'from-sky-500/20 via-blue-500/10 to-transparent',
+  //   problem:
+  //     'Travelers struggled to plan trips within a set budget and find verified stays & local events in one place.',
+  //   solution:
+  //     'Built a cross-platform mobile & web experience for budget-based trip planning, accommodation booking, and event discovery.',
+  //   impact:
+  //     'Gives travel businesses a single place to showcase packages and capture bookings 24/7.',
+  //   tags: ['Mobile App', 'Web Dashboard', 'Booking Flow'],
+  //   shareUrl: 'https://github.com/naamiahmed/TrekTempo',
+  //   githubUrl: 'https://github.com/naamiahmed/TrekTempo',
+  // },
+  // {
+  //   id: 'busify',
+  //   title: 'Busify — Ticket Booking & Live Tracking',
+  //   industry: 'Transport & Ticketing',
+  //   icon: Clock,
+  //   gradient: 'from-orange-500/20 via-amber-500/10 to-transparent',
+  //   problem:
+  //     'Passengers had to book tickets manually and had no way to know where their bus was in real time.',
+  //   solution:
+  //     'Created an online seat-booking web platform paired with live bus location tracking and admin management.',
+  //   impact:
+  //     'Eliminates manual phone bookings and builds customer confidence with live updates.',
+  //   tags: ['Online Booking', 'Live Tracking', 'Admin Panel'],
+  //   shareUrl: 'https://github.com/naamiahmed/Busify',
+  //   githubUrl: 'https://github.com/naamiahmed/Busify',
+  // },
+  // {
+  //   id: 'cost-saver',
+  //   title: 'Automated Cloud Bill Reduction',
+  //   industry: 'Cost Optimization',
+  //   icon: ShieldCheck,
+  //   gradient: 'from-emerald-500/20 via-teal-500/10 to-transparent',
+  //   problem:
+  //     'Businesses were paying 24/7 cloud database charges even when nobody used their internal systems overnight.',
+  //   solution:
+  //     'Set up smart scheduled automation that safely turns idle servers off after hours and back on before work starts.',
+  //   impact:
+  //     'Cuts unnecessary monthly cloud bills automatically with zero manual effort.',
+  //   tags: ['Lower Bills', 'Auto-Schedule', 'AWS Cloud'],
+  //   shareUrl: `${window.location.origin}/services#showcase`,
+  // },
+  // {
+  //   id: 'fast-updates',
+  //   title: 'Zero-Downtime Auto Deployment',
+  //   industry: 'Reliability & Speed',
+  //   icon: Wrench,
+  //   gradient: 'from-purple-500/20 via-indigo-500/10 to-transparent',
+  //   problem:
+  //     'Manual website updates were slow, error-prone, and risked taking the business site offline.',
+  //   solution:
+  //     'Built an automated update pipeline that tests and publishes changes safely in the background.',
+  //   impact:
+  //     '70% faster updates—meaning new features and fixes reach customers quickly without downtime.',
+  //   tags: ['70% Faster', 'Zero Downtime', 'Auto-Backups'],
+  //   shareUrl: `${window.location.origin}/services#showcase`,
+  // },
 ];
 
 const processSteps = [

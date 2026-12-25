@@ -174,6 +174,107 @@ const audienceCards = [
   },
 ];
 
+type LiveWebsiteShowcase = {
+  id: string;
+  title: string;
+  industry: string;
+  url: string;
+  heroImage: string;
+  headline: string;
+  summary: string;
+  tags: string[];
+  recommendedService: string;
+};
+
+const liveWebsiteShowcases: LiveWebsiteShowcase[] = [
+  {
+    id: 'ultraworld',
+    title: 'Ultra World — Car Rental & Mobility',
+    industry: 'Car Rental & Travel',
+    url: 'https://ultraworld.app/',
+    heroImage: '/assets/showcase/ultraworld-hero.jpg',
+    headline: 'Your Journey. Your Comfort. Your Freedom.',
+    summary:
+      'Modern car rental platform for self-drive & chauffeur-driven trips, airport transfers, and instant WhatsApp booking.',
+    tags: ['Car Rental', 'WhatsApp Booking', 'Mobile-First'],
+    recommendedService: 'Business Websites & Landing Pages',
+  },
+  {
+    id: 'rizkalbihar',
+    title: 'Rizk Al Bihar — Food Supply & Distribution',
+    industry: 'Wholesale & B2B Supply',
+    url: 'https://rizkalbihar.com/',
+    heroImage: '/assets/showcase/rizkalbihar-hero.jpg',
+    headline: 'Your Quality, Our Promise Built on Trust',
+    summary:
+      'Professional B2B company website showcasing seafood, meat, frozen & dry food categories with refrigerated distribution.',
+    tags: ['Company Website', 'Product Catalog', 'B2B Trust'],
+    recommendedService: 'Business Websites & Landing Pages',
+  },
+  {
+    id: 'careesim',
+    title: 'Care eSIM — Global Travel eSIM Platform',
+    industry: 'Travel Tech & eSIM',
+    url: 'https://careesim.com/',
+    heroImage: '/assets/showcase/careesim-hero.jpg',
+    headline: 'Connect Smart. Stay Connected',
+    summary:
+      'Clean product website for 200+ country travel eSIM plans, instant activation, usage checks, and app integration.',
+    tags: ['SaaS / Product', 'eSIM Plans', 'Fast Checkout'],
+    recommendedService: 'Business Websites & Landing Pages',
+  },
+  {
+    id: 'lankapos',
+    title: 'LankaPOS — Mobile-Friendly POS & Billing',
+    industry: 'Retail & Point of Sale',
+    url: 'https://billing-system-six-ruby.vercel.app/billing',
+    heroImage: '/assets/showcase/lankapos-hero.jpg',
+    headline: 'Simple, Fast POS & Billing for Your Grocery Shop',
+    summary:
+      'Mobile-ready point-of-sale & billing system allowing shop owners and cashiers to manage products, barcode scanning, and thermal receipts.',
+    tags: ['POS Billing', 'Shop Dashboard', 'Multi-Tenant'],
+    recommendedService: 'Booking, Order & Management Systems',
+  },
+];
+
+const keepMoneyScreens = [
+  {
+    id: 'home',
+    label: 'Dashboard',
+    title: 'Home & Wallet Overview',
+    caption: 'Shows remaining balance, income vs spent, wallets (Cash/Card), and category budgets at a glance.',
+    image: '/assets/showcase/keep-money/home.jpg',
+  },
+  {
+    id: 'analysis',
+    label: 'Analytics',
+    title: 'Spending Pie & Bar Analysis',
+    caption: 'Visual category breakdown with cycle filtering and exportable reports.',
+    image: '/assets/showcase/keep-money/analysis.jpg',
+  },
+  {
+    id: 'templates',
+    label: 'Templates',
+    title: 'Income Allocation Planner',
+    caption: 'Smart percentage templates (Balanced, Growth, Starter, Safety First) to plan monthly budgets.',
+    image: '/assets/showcase/keep-money/templates.jpg',
+  },
+  {
+    id: 'pin',
+    label: 'Security',
+    title: '4-Digit PIN & Biometric Lock',
+    caption: 'Private, secure access with PIN code and Fingerprint / Face ID unlock.',
+    image: '/assets/showcase/keep-money/pin.jpg',
+  },
+  {
+    id: 'splash',
+    label: 'Brand',
+    title: 'Keep Money — Simple · Smart · Private',
+    caption: 'Clean mobile brand identity designed for everyday users.',
+    image: '/assets/showcase/keep-money/splash.jpg',
+  },
+];
+
 type ShowcaseProject = {
   id: string;
   title: string;
@@ -312,6 +413,10 @@ const ServicesPage: React.FC = () => {
   const { trackPageView, trackEvent } = useGoogleAnalytics();
 
   const [activeFilter, setActiveFilter] = useState<string>('all');
+  const [showcaseFilter, setShowcaseFilter] = useState<
+    'all' | 'websites' | 'mobile' | 'cases'
+  >('all');
+  const [activeKeepMoneyIdx, setActiveKeepMoneyIdx] = useState<number>(0);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -835,17 +940,17 @@ const ServicesPage: React.FC = () => {
       {/* Project Showcase / Shareable Demo Section */}
       <section id="showcase" className="py-20 bg-white dark:bg-[#07111f]">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-orange-500">
-                Live Examples &amp; Case Studies
+                Live Websites, Mobile Apps &amp; Case Studies
               </span>
               <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
                 Real Solutions I&apos;ve Built
               </h2>
               <p className="mt-2 text-base text-gray-600 dark:text-slate-300 max-w-2xl">
-                Want to see how a real system works? Explore these examples—you can copy a
-                link to share with your team or request something similar.
+                Explore real websites, our POS billing system, and the Keep Money mobile
+                app—click any live site to preview or share it with your team.
               </p>
             </div>
             <Link
@@ -857,132 +962,412 @@ const ServicesPage: React.FC = () => {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {showcaseProjects.map((project) => {
-              const Icon = project.icon;
-              const isCopied = copiedId === project.id;
-              return (
-                <div
-                  key={project.id}
-                  className="rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-[#0c182b] overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300"
-                >
-                  {/* Visual Preview Header */}
+          {/* Showcase Filter Tabs */}
+          <div className="flex flex-wrap gap-2 mb-10">
+            {[
+              { key: 'all', label: 'All Work' },
+              { key: 'websites', label: 'Live Websites & POS' },
+              { key: 'mobile', label: 'Mobile App (Keep Money)' },
+              { key: 'cases', label: 'Systems & Cloud' },
+            ].map((tab) => (
+              <button
+                key={tab.key}
+                onClick={() =>
+                  setShowcaseFilter(tab.key as 'all' | 'websites' | 'mobile' | 'cases')
+                }
+                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
+                  showcaseFilter === tab.key
+                    ? 'bg-orange-500 text-white shadow-md shadow-orange-500/25'
+                    : 'bg-gray-100 dark:bg-slate-800/80 text-gray-700 dark:text-slate-300 border border-gray-200 dark:border-white/10 hover:border-orange-400'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {/* 1. Live Websites & POS Hero Previews */}
+          {(showcaseFilter === 'all' || showcaseFilter === 'websites') && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-10">
+              {liveWebsiteShowcases.map((site) => {
+                const isCopied = copiedId === site.id;
+                return (
                   <div
-                    className={`bg-gradient-to-br ${project.gradient} p-6 border-b border-gray-200/70 dark:border-white/10`}
+                    key={site.id}
+                    className="rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-[#0c182b] overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300"
                   >
-                    <div className="flex items-center justify-between gap-3 mb-4">
-                      <div className="flex items-center gap-1.5">
-                        <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                    <div>
+                      {/* Browser Frame Top Bar */}
+                      <div className="flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2.5 bg-gray-100 dark:bg-[#081222] border-b border-gray-200 dark:border-white/10">
+                        <div className="hidden sm:flex items-center gap-1.5 shrink-0">
+                          <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                        </div>
+                        <a
+                          href={site.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-w-0 flex-1 truncate rounded-md bg-white dark:bg-white/5 px-2.5 sm:px-3 py-1 text-[11px] font-medium text-gray-600 dark:text-slate-300 border border-gray-200/80 dark:border-white/10 hover:text-orange-500"
+                        >
+                          {site.url.replace(/^https?:\/\//, '')}
+                        </a>
+                        <span className="rounded-full bg-orange-500/10 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-semibold text-orange-600 dark:text-orange-400 shrink-0">
+                          {site.industry}
+                        </span>
                       </div>
-                      <span className="rounded-full bg-white/80 dark:bg-white/10 px-3 py-1 text-xs font-semibold text-gray-800 dark:text-slate-200">
-                        {project.industry}
-                      </span>
+
+                      {/* Real Homepage Hero Screenshot */}
+                      <a
+                        href={site.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative block aspect-[2/1] w-full overflow-hidden bg-slate-900"
+                      >
+                        <img
+                          src={site.heroImage}
+                          alt={`${site.title} homepage hero`}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-end p-4">
+                          <span className="inline-flex items-center gap-1.5 rounded-lg bg-orange-500 px-3 py-1.5 text-xs font-semibold text-white shadow-lg">
+                            <span>Visit Live Site</span>
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </span>
+                        </div>
+                      </a>
+
+                      {/* Details */}
+                      <div className="p-6">
+                        <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
+                          {site.title}
+                        </h3>
+                        <p className="mt-1 text-xs font-semibold text-sky-600 dark:text-sky-400">
+                          &ldquo;{site.headline}&rdquo;
+                        </p>
+                        <p className="mt-2.5 text-sm text-gray-600 dark:text-slate-300 leading-relaxed">
+                          {site.summary}
+                        </p>
+
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {site.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-md bg-white dark:bg-white/5 px-2.5 py-1 text-xs font-medium text-gray-700 dark:text-slate-300 border border-gray-200 dark:border-white/10"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="flex items-center gap-3.5">
-                      <div className="rounded-xl bg-white dark:bg-[#07111f] p-3 text-orange-500 shadow-sm border border-gray-200/60 dark:border-white/10">
-                        <Icon className="h-6 w-6" />
+                    {/* Actions */}
+                    <div className="px-6 py-4 border-t border-gray-200/70 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 bg-white/60 dark:bg-white/[0.02]">
+                      <button
+                        onClick={() =>
+                          handleSelectForQuote(
+                            site.recommendedService,
+                            `Hi Naami, I liked "${site.title}" and would like something similar for my business.`
+                          )
+                        }
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-600 dark:text-orange-400 hover:underline"
+                      >
+                        <span>Build something similar</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText(site.url);
+                              setCopiedId(site.id);
+                              trackEvent('copy_live_site_link', 'services_showcase', site.title);
+                              setTimeout(() => setCopiedId(null), 2000);
+                            } catch {
+                              window.open(site.url, '_blank', 'noopener,noreferrer');
+                            }
+                          }}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-700 dark:text-slate-300 hover:border-orange-500/50 transition"
+                        >
+                          {isCopied ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-emerald-500" />
+                              <span className="text-emerald-600 dark:text-emerald-400">
+                                Copied!
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" />
+                              <span>Share</span>
+                            </>
+                          )}
+                        </button>
+                        <a
+                          href={site.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-lg bg-blue-600 hover:bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white transition"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                          <span>Live</span>
+                        </a>
                       </div>
-                      <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white leading-snug">
-                        {project.title}
-                      </h3>
                     </div>
                   </div>
+                );
+              })}
+            </div>
+          )}
 
-                  {/* Business Problem -> Solution -> Impact */}
-                  <div className="p-6 space-y-3.5 flex-1">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
-                        The Challenge
-                      </p>
-                      <p className="mt-1 text-sm text-gray-700 dark:text-slate-300">
-                        {project.problem}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
-                        What Was Built
-                      </p>
-                      <p className="mt-1 text-sm text-gray-700 dark:text-slate-300">
-                        {project.solution}
-                      </p>
-                    </div>
-                    <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-3">
-                      <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                        Business Result
-                      </p>
-                      <p className="mt-1 text-sm font-medium text-emerald-900 dark:text-emerald-200">
-                        {project.impact}
-                      </p>
-                    </div>
+          {/* 2. Featured Mobile App Showcase: Keep Money */}
+          {(showcaseFilter === 'all' || showcaseFilter === 'mobile') && (
+            <div className="mb-10 rounded-3xl border border-gray-200 dark:border-white/10 bg-gradient-to-br from-emerald-500/10 via-sky-500/5 to-transparent dark:bg-[#0c182b] p-6 sm:p-8 lg:p-10 shadow-sm">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                {/* Left Info & Screen Selector */}
+                <div className="lg:col-span-7 space-y-5">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 border border-emerald-500/30 px-3.5 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                    <Smartphone className="h-3.5 w-3.5" />
+                    <span>Featured Mobile Application</span>
+                  </div>
 
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-md bg-white dark:bg-white/5 px-2.5 py-1 text-xs font-medium text-gray-700 dark:text-slate-300 border border-gray-200 dark:border-white/10"
+                  <div>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
+                      Keep Money — Smart Money Management App
+                    </h3>
+                    <p className="mt-2.5 text-sm sm:text-base text-gray-600 dark:text-slate-300 leading-relaxed">
+                      A clean, private personal &amp; small-budget mobile app with multi-wallet
+                      tracking, monthly cycle budgets, income allocation templates, visual pie
+                      analytics, and PIN / Fingerprint security.
+                    </p>
+                  </div>
+
+                  {/* Interactive Screen Switcher */}
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400 mb-2.5">
+                      Tap a screen to preview ({activeKeepMoneyIdx + 1} / {keepMoneyScreens.length})
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {keepMoneyScreens.map((scr, idx) => (
+                        <button
+                          key={scr.id}
+                          onClick={() => setActiveKeepMoneyIdx(idx)}
+                          className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
+                            activeKeepMoneyIdx === idx
+                              ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20'
+                              : 'bg-white dark:bg-white/5 text-gray-700 dark:text-slate-300 border border-gray-200 dark:border-white/10 hover:border-emerald-500/50'
+                          }`}
                         >
-                          {tag}
-                        </span>
+                          {scr.label}
+                        </button>
                       ))}
                     </div>
                   </div>
 
-                  {/* Actions: Request Similar + Copy Shareable Link + Repo */}
-                  <div className="px-6 py-4 border-t border-gray-200/70 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 bg-white/60 dark:bg-white/[0.02]">
+                  {/* Active Screen Caption */}
+                  <div className="rounded-2xl border border-gray-200 dark:border-white/10 bg-white/80 dark:bg-[#07111f]/80 p-4">
+                    <p className="text-sm font-bold text-gray-900 dark:text-white">
+                      {keepMoneyScreens[activeKeepMoneyIdx].title}
+                    </p>
+                    <p className="mt-1 text-xs sm:text-sm text-gray-600 dark:text-slate-300">
+                      {keepMoneyScreens[activeKeepMoneyIdx].caption}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-3 pt-1">
                     <button
                       onClick={() =>
                         handleSelectForQuote(
-                          'Booking, Order & Management Systems',
-                          `Hi Naami, I saw "${project.title}" and would like something similar for my business.`
+                          'Mobile Apps (Android & iOS)',
+                          'Hi Naami, I saw the Keep Money mobile app and would like to build a mobile app for my business.'
                         )
                       }
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-600 dark:text-orange-400 hover:underline"
+                      className="inline-flex items-center gap-2 rounded-xl bg-orange-500 hover:bg-orange-600 px-5 py-3 text-sm font-semibold text-white shadow-md transition"
                     >
-                      <span>Build something similar</span>
+                      <span>Build a Mobile App Like This</span>
                       <ArrowRight className="h-4 w-4" />
                     </button>
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        onClick={() => handleCopyShareLink(project)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-700 dark:text-slate-300 hover:border-orange-500/50 transition"
-                        title="Copy link to share this example"
-                      >
-                        {isCopied ? (
-                          <>
-                            <Check className="h-3.5 w-3.5 text-emerald-500" />
-                            <span className="text-emerald-600 dark:text-emerald-400">
-                              Copied!
-                            </span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3.5 w-3.5" />
-                            <span>Share</span>
-                          </>
-                        )}
-                      </button>
-
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-lg border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-700 dark:text-slate-300 hover:border-sky-500/50 transition"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                          <span>View</span>
-                        </a>
-                      )}
-                    </div>
+                    <button
+                      onClick={() => openWhatsApp('Keep Money Mobile App')}
+                      className="inline-flex items-center gap-2 rounded-xl border border-gray-200 dark:border-white/15 bg-white dark:bg-white/5 px-5 py-3 text-sm font-semibold text-gray-800 dark:text-white hover:border-emerald-500/50 transition"
+                    >
+                      <FaWhatsapp className="h-4 w-4 text-emerald-500" />
+                      <span>Ask on WhatsApp</span>
+                    </button>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+
+                {/* Right Phone Frame + Thumbnails */}
+                <div className="lg:col-span-5 flex flex-col items-center">
+                  <div className="relative w-[240px] sm:w-[265px] rounded-[2.2rem] border-[6px] border-slate-800 dark:border-slate-700 bg-slate-950 p-1.5 shadow-2xl">
+                    <div className="mx-auto mb-1.5 h-1.5 w-16 rounded-full bg-slate-700" />
+                    <div className="overflow-hidden rounded-[1.6rem] bg-slate-900 aspect-[9/19]">
+                      <img
+                        src={keepMoneyScreens[activeKeepMoneyIdx].image}
+                        alt={keepMoneyScreens[activeKeepMoneyIdx].title}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Mini thumbnail strip */}
+                  <div className="mt-4 flex items-center gap-2 overflow-x-auto max-w-full pb-1">
+                    {keepMoneyScreens.map((scr, idx) => (
+                      <button
+                        key={scr.id}
+                        onClick={() => setActiveKeepMoneyIdx(idx)}
+                        className={`h-14 w-8 rounded-lg overflow-hidden border-2 transition shrink-0 ${
+                          activeKeepMoneyIdx === idx
+                            ? 'border-emerald-500 scale-105'
+                            : 'border-transparent opacity-60 hover:opacity-100'
+                        }`}
+                        title={scr.label}
+                      >
+                        <img
+                          src={scr.image}
+                          alt={scr.label}
+                          className="h-full w-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* 3. Systems & Cloud Case Studies */}
+          {(showcaseFilter === 'all' || showcaseFilter === 'cases') && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              {showcaseProjects.map((project) => {
+                const Icon = project.icon;
+                const isCopied = copiedId === project.id;
+                return (
+                  <div
+                    key={project.id}
+                    className="rounded-2xl border border-gray-200 dark:border-white/10 bg-gray-50/70 dark:bg-[#0c182b] overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300"
+                  >
+                    {/* Visual Preview Header */}
+                    <div
+                      className={`bg-gradient-to-br ${project.gradient} p-6 border-b border-gray-200/70 dark:border-white/10`}
+                    >
+                      <div className="flex items-center justify-between gap-3 mb-4">
+                        <div className="flex items-center gap-1.5">
+                          <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                        </div>
+                        <span className="rounded-full bg-white/80 dark:bg-white/10 px-3 py-1 text-xs font-semibold text-gray-800 dark:text-slate-200">
+                          {project.industry}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-3.5">
+                        <div className="rounded-xl bg-white dark:bg-[#07111f] p-3 text-orange-500 shadow-sm border border-gray-200/60 dark:border-white/10">
+                          <Icon className="h-6 w-6" />
+                        </div>
+                        <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white leading-snug">
+                          {project.title}
+                        </h3>
+                      </div>
+                    </div>
+
+                    {/* Business Problem -> Solution -> Impact */}
+                    <div className="p-6 space-y-3.5 flex-1">
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-slate-400">
+                          The Challenge
+                        </p>
+                        <p className="mt-1 text-sm text-gray-700 dark:text-slate-300">
+                          {project.problem}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+                          What Was Built
+                        </p>
+                        <p className="mt-1 text-sm text-gray-700 dark:text-slate-300">
+                          {project.solution}
+                        </p>
+                      </div>
+                      <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/20 p-3">
+                        <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                          Business Result
+                        </p>
+                        <p className="mt-1 text-sm font-medium text-emerald-900 dark:text-emerald-200">
+                          {project.impact}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {project.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-md bg-white dark:bg-white/5 px-2.5 py-1 text-xs font-medium text-gray-700 dark:text-slate-300 border border-gray-200 dark:border-white/10"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Actions: Request Similar + Copy Shareable Link + Repo */}
+                    <div className="px-6 py-4 border-t border-gray-200/70 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 bg-white/60 dark:bg-white/[0.02]">
+                      <button
+                        onClick={() =>
+                          handleSelectForQuote(
+                            'Booking, Order & Management Systems',
+                            `Hi Naami, I saw "${project.title}" and would like something similar for my business.`
+                          )
+                        }
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-600 dark:text-orange-400 hover:underline"
+                      >
+                        <span>Build something similar</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => handleCopyShareLink(project)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-700 dark:text-slate-300 hover:border-orange-500/50 transition"
+                          title="Copy link to share this example"
+                        >
+                          {isCopied ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-emerald-500" />
+                              <span className="text-emerald-600 dark:text-emerald-400">
+                                Copied!
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" />
+                              <span>Share</span>
+                            </>
+                          )}
+                        </button>
+
+                        {project.githubUrl && (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-lg border border-gray-200 dark:border-white/10 bg-white dark:bg-white/5 px-3 py-1.5 text-xs font-semibold text-gray-700 dark:text-slate-300 hover:border-sky-500/50 transition"
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" />
+                            <span>View</span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 

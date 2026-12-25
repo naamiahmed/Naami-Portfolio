@@ -134,7 +134,24 @@ const EducationExperience: React.FC = () => {
 
             <ExperienceItem
               year="Present"
-              duration="2025 - Present"
+              duration="2026 - Present"
+              icon={
+                <img
+                  src="/assets/other/kale-logistics-logo.png"
+                  alt="Kale Logistics Private Limited"
+                  className="h-14 w-14 object-contain"
+                />
+              }
+              title="Software Engineer"
+              company="Care Luggage Private Limited - UK"
+              desc="Working across software development and DevOps technologies, handling software engineering, deployment workflows, and leading the software team."
+              status="Ongoing"
+              location="Remote (UK)"
+            />
+
+            <ExperienceItem
+              year="2025 - 2026"
+              duration="2025 - 2026"
                 icon={
     <img
       src="/assets/other/evx-logo-.png"
@@ -145,7 +162,7 @@ const EducationExperience: React.FC = () => {
               title="Associate Software Engineer"
               company="EverestX Technology"
               desc="Working on real-world software features using React, Angular, Spring Boot, AWS, Docker, Nginx and deployment workflows."
-              status="Ongoing"
+              status="Completed"
               location="Remote"
             />          
             <ExperienceItem

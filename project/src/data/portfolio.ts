@@ -149,11 +149,25 @@ export const experience: Experience[] = [
   //   category: 'devops'
   // },
   {
+    id: '0',
+    position: 'Software Engineer',
+    company: 'Kale Logistics Private Limited (UK-based)',
+    location: 'Remote (UK)',
+    duration: '2026 - Present',
+    description: 'Working across software development and DevOps technologies, handling software engineering, deployment workflows, and leading the software team.',
+    achievements: [
+      'Leading the software engineering team across full-stack development and DevOps',
+      'Managing software architecture, CI/CD, and cloud deployment workflows'
+    ],
+    technologies: ['React', 'TypeScript', 'Node.js', 'AWS', 'Docker', 'CI/CD', 'Nginx'],
+    categories: ['fullstack', 'devops']
+  },
+  {
     id: '1',
     position: 'Associate Software Engineer',
     company: 'EverestX Technologies',
     location: 'Sri Lanka, Colombo',
-    duration: 'Mar 2025 - Present',
+    duration: 'Mar 2025 - 2026',
     description: 'Working as a DevOps and Cloud Engineer, focusing on AWS infrastructure optimization and cost management. Designed and implemented automated solutions for cloud resource optimization, reducing infrastructure costs through serverless automation and intelligent resource scheduling.',
     achievements: [
       'Implemented AWS RDS automated start/stop scheduling using Lambda and CloudWatch, reducing database costs by optimizing idle periods',

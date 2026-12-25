@@ -107,6 +107,74 @@
   background: rgba(100, 150, 200, 0.3);
 }
 
+/* Light mode support for main portfolio dark-first sections */
+html:not(.dark) .portfolio-theme section[class*="bg-[#06111f]"],
+html:not(.dark) .portfolio-theme section[class*="bg-[#07111f]"] {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+html:not(.dark) .portfolio-theme [class*="bg-[#06111f]"],
+html:not(.dark) .portfolio-theme [class*="bg-[#07111f]"] {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+html:not(.dark) .portfolio-theme [class*="bg-[#0b1424]"] {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  color: #0f172a !important;
+}
+
+html:not(.dark) .portfolio-theme [class*="bg-slate-900"],
+html:not(.dark) .portfolio-theme [class*="bg-slate-950"] {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  color: #0f172a !important;
+}
+
+html:not(.dark) .portfolio-theme [class*="bg-white/5"] {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+html:not(.dark) .portfolio-theme [class*="border-white/10"] {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+html:not(.dark) .portfolio-theme .text-slate-200,
+html:not(.dark) .portfolio-theme .text-slate-300 {
+  color: #334155 !important;
+}
+
+html:not(.dark) .portfolio-theme .text-slate-400 {
+  color: #475569 !important;
+}
+
+html:not(.dark) .portfolio-theme h1.text-white,
+html:not(.dark) .portfolio-theme h2.text-white,
+html:not(.dark) .portfolio-theme h3.text-white,
+html:not(.dark) .portfolio-theme h4.text-white,
+html:not(.dark) .portfolio-theme p.text-white,
+html:not(.dark) .portfolio-theme span.text-white {
+  color: #0f172a !important;
+}
+
+html:not(.dark) .portfolio-theme [class*="bg-orange-"] .text-white,
+html:not(.dark) .portfolio-theme [class*="bg-blue-"] .text-white,
+html:not(.dark) .portfolio-theme [class*="bg-sky-"] .text-white,
+html:not(.dark) .portfolio-theme [class*="bg-emerald-"] .text-white,
+html:not(.dark) .portfolio-theme [class*="bg-green-"] .text-white,
+html:not(.dark) .portfolio-theme [class*="bg-gradient-to-r"] .text-white {
+  color: #ffffff !important;
+}
+
+html:not(.dark) .portfolio-theme input,
+html:not(.dark) .portfolio-theme textarea,
+html:not(.dark) .portfolio-theme select {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+}
+
 /* Unified Blue Gradient Background for all sections */
 .bg-blue-gradient {
   @apply bg-gradient-to-br from-sky-50 via-blue-50 to-purple-50 dark:from-slate-900 dark:via-sky-900 dark:to-slate-900 transition-colors duration-300;

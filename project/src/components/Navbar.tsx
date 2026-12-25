@@ -1,20 +1,48 @@
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Moon, Sun, Menu, X, ChevronDown } from 'lucide-react';
 import { useTheme } from '../contexts/ThemeContext';
-import { useState } from 'react';
 
 const Navbar: React.FC = () => {
   const { isDark, toggleTheme } = useTheme();
+  const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsDropdownOpen(false);
+        setIsMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
 
   type NavItem = {
     label: string;
-    type: 'page' | 'anchor';
+    type: 'page' | 'anchor' | 'route';
     href: string;
   };
 
   const mainNavItems: NavItem[] = [
+    { label: 'Services', type: 'route', href: '/services' },
     { label: 'Gallery', type: 'page', href: '/gallery.html' },
     { label: 'Buy me a Coffee', type: 'page', href: '/buy-me-a-coffee.html' },
     { label: 'Collaboration', type: 'page', href: '/collaboration.html' },
@@ -47,7 +75,11 @@ const Navbar: React.FC = () => {
   };
 
   const handleNavClick = (item: NavItem) => {
-    if (item.type === 'page') {
+    if (item.type === 'route') {
+      navigate(item.href);
+      setIsMenuOpen(false);
+      setIsDropdownOpen(false);
+    } else if (item.type === 'page') {
       openNewPage(item.href);
     } else {
       scrollToSection(item.href);
@@ -78,9 +110,10 @@ const Navbar: React.FC = () => {
             ))}
             
             {/* Dropdown Menu */}
-            <div className="relative">
+            <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                aria-expanded={isDropdownOpen}
                 className="flex items-center text-gray-700 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 px-3 py-2 text-sm font-medium transition-colors duration-200"
               >
                 More
@@ -88,20 +121,17 @@ const Navbar: React.FC = () => {
               </button>
               
               {isDropdownOpen && (
-                <>
-                  <div className="fixed inset-0 z-40" onClick={() => setIsDropdownOpen(false)} />
-                  <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 py-1 z-50">
-                    {dropdownItems.map((item) => (
-                      <button
-                        key={item.label}
-                        onClick={() => scrollToSection(item.href)}
-                        className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200"
-                      >
-                        {item.label}
-                      </button>
-                    ))}
-                  </div>
-                </>
+                <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-md shadow-lg border border-gray-200 dark:border-gray-700 py-1 z-50">
+                  {dropdownItems.map((item) => (
+                    <button
+                      key={item.label}
+                      onClick={() => scrollToSection(item.href)}
+                      className="block w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:text-orange-500 dark:hover:text-orange-400 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200"
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
               )}
             </div>
           </div>

@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import {
   Github,
   Linkedin,
@@ -26,6 +27,32 @@ const Hero: React.FC = () => {
   const { isDark, toggleTheme } = useTheme();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsDropdownOpen(false);
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
 
   const scrollTo = (id: string) => {
     document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
@@ -50,6 +77,12 @@ const Hero: React.FC = () => {
           <h2 className="text-lg font-black tracking-tight">Naami Ahmed</h2>
 
           <nav className="hidden items-center gap-9 text-sm font-semibold text-slate-300 md:flex">
+            <Link
+              to="/services"
+              className="text-orange-400 transition hover:text-orange-300"
+            >
+              Services
+            </Link>
             <button
               onClick={() => window.open("/gallery.html", "_blank")}
               className="transition hover:text-orange-400"
@@ -76,9 +109,10 @@ const Hero: React.FC = () => {
             </button>
             
             {/* More Dropdown */}
-            <div className="relative">
+            <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                aria-expanded={isDropdownOpen}
                 className="flex items-center gap-1 transition hover:text-orange-400"
               >
                 More
@@ -90,7 +124,7 @@ const Hero: React.FC = () => {
               </button>
 
               {isDropdownOpen && (
-                <div className="absolute right-0 mt-2 w-48 rounded-lg border border-white/10 bg-slate-900/95 backdrop-blur-md py-2 shadow-lg">
+                <div className="absolute right-0 mt-2 w-48 rounded-lg border border-white/10 bg-slate-900/95 backdrop-blur-md py-2 shadow-lg z-50">
                   {dropdownItems.map((item) => (
                     <button
                       key={item.label}
@@ -104,14 +138,6 @@ const Hero: React.FC = () => {
               )}
             </div>
           </nav>
-
-          {/* Close dropdown when clicking outside */}
-          {isDropdownOpen && (
-            <div
-              className="fixed inset-0 z-40"
-              onClick={() => setIsDropdownOpen(false)}
-            />
-          )}
 
           <div className="flex items-center gap-3">
             <button
@@ -158,12 +184,12 @@ const Hero: React.FC = () => {
               <span>Hello, I'm</span>
             </div>
 
-            <h1 className="mt-7 text-6xl font-black leading-[0.9] tracking-wider sm:text-7xl md:text-8xl lg:text-8xl">
+            <h1 className="mt-7 text-5xl font-black leading-[0.9] tracking-wider sm:text-7xl md:text-8xl lg:text-8xl">
               NAAMI
             </h1>
 
             <h1
-              className="mt-2 text-6xl leading-[0.9] text-orange-500 sm:text-7xl md:text-8xl lg:text-8xl"
+              className="mt-2 text-5xl leading-[0.9] text-orange-500 sm:text-7xl md:text-8xl lg:text-8xl"
               style={{
                 fontFamily: "'Permanent Marker', cursive",
                 transform: "rotate(-2deg)",
@@ -340,6 +366,13 @@ const Hero: React.FC = () => {
         {isMobileMenuOpen && (
           <div className="fixed left-0 right-0 top-16 z-40 border-b border-white/10 bg-slate-900/95 backdrop-blur-md md:hidden">
             <div className="mx-auto max-w-7xl px-5 py-4 space-y-3">
+              <Link
+                to="/services"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block w-full text-left px-4 py-2 font-semibold text-orange-400 transition hover:text-orange-300"
+              >
+                Services
+              </Link>
               <button
                 onClick={() => {
                   window.open("/gallery.html", "_blank");

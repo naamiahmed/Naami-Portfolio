@@ -4,12 +4,14 @@ import {
   AlertCircle,
   ArrowLeft,
   ArrowRight,
+  Award,
+  Briefcase,
   Building2,
   Calendar,
   Check,
   CheckCircle,
   ChevronDown,
-  Clock,
+  // Clock,
   Cloud,
   Copy,
   ExternalLink,
@@ -392,7 +394,7 @@ const faqs = [
       'Yes, 100%. I handle all the technical setup (domains, hosting, security, and backups) for you, and I give you a simple walkthrough so you can easily update text, view inquiries, or manage bookings.',
   },
   {
-    question: 'How much does a small business website or project cost?',
+    question: 'How is project pricing structured?',
     answer:
       'Pricing depends on what you need—a clean business landing page is very affordable, while custom booking systems or mobile apps are quoted based on features. After a quick 15-minute chat, I will give you a clear, fixed quote with no hidden fees.',
   },
@@ -747,57 +749,78 @@ const ServicesPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Floating-Style Highlight Cards (inspired by Hero.tsx FloatingBadges) */}
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              {
-                icon: MessageCircle,
-                color: 'text-orange-400 bg-orange-500/15',
-                title: 'Zero Tech Jargon',
-                sub: 'Clear, simple communication',
-              },
-              {
-                icon: Smartphone,
-                color: 'text-sky-400 bg-sky-500/15',
-                title: 'Mobile-First Design',
-                sub: 'Looks great on every phone',
-              },
-              {
-                icon: ShieldCheck,
-                color: 'text-emerald-400 bg-emerald-500/15',
-                title: 'Done-For-You Setup',
-                sub: 'Domain, hosting & security handled',
-              },
-              {
-                icon: Clock,
-                color: 'text-purple-400 bg-purple-500/15',
-                title: 'Fast Turnaround',
-                sub: 'Replies within 24 hours',
-              },
-            ].map((badge) => {
-              const Icon = badge.icon;
-              return (
-                <div
-                  key={badge.title}
-                  className="flex items-center gap-3.5 rounded-2xl border border-gray-200 dark:border-white/10 bg-white/90 dark:bg-slate-900/80 p-4 shadow-lg backdrop-blur-xl"
-                >
-                  <div className={`rounded-xl p-2.5 shrink-0 ${badge.color}`}>
-                    <Icon className="h-6 w-6" />
+          {/* Elevated Trust & Client-Attraction Strip in Hero */}
+          <div className="mt-12 rounded-3xl border border-gray-200/80 dark:border-white/10 bg-white/85 dark:bg-slate-900/75 p-4 sm:p-6 shadow-2xl backdrop-blur-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-gray-200/70 dark:border-white/10">
+              <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-gray-900 dark:text-white">
+                <ShieldCheck className="h-4 w-4 text-emerald-500" />
+                <span>Trusted Delivery for Businesses, Startups &amp; Growing Brands</span>
+              </div>
+              <span className="text-xs font-semibold text-orange-600 dark:text-orange-400">
+                Free 15-Min Consultation · Open to Budget Negotiation
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {[
+                {
+                  icon: Award,
+                  color: 'text-orange-500 bg-orange-500/15',
+                  metric: '2+ Years',
+                  title: 'Industry Experience',
+                  sub: 'Proven web, app & cloud delivery',
+                },
+                {
+                  icon: Briefcase,
+                  color: 'text-sky-500 bg-sky-500/15',
+                  metric: '15+ Projects',
+                  title: 'Completed Live',
+                  sub: 'Websites, POS, mobile & SaaS',
+                },
+                {
+                  icon: MessageCircle,
+                  color: 'text-emerald-500 bg-emerald-500/15',
+                  metric: 'Flexible',
+                  title: 'Communication & Pricing',
+                  sub: 'Milestone-friendly & negotiable',
+                },
+                {
+                  icon: TrendingUp,
+                  color: 'text-purple-500 bg-purple-500/15',
+                  metric: 'Up-to-Date',
+                  title: 'Modern Tech & Network Trends',
+                  sub: 'Fast, mobile-first & secure',
+                },
+              ].map((badge) => {
+                const Icon = badge.icon;
+                return (
+                  <div
+                    key={badge.title}
+                    className="flex items-start gap-3.5 rounded-2xl border border-gray-200/80 dark:border-white/10 bg-gray-50/80 dark:bg-[#07111f]/75 p-4 transition hover:-translate-y-0.5 hover:border-orange-500/40"
+                  >
+                    <div className={`rounded-xl p-2.5 shrink-0 ${badge.color}`}>
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-base font-black text-gray-900 dark:text-white leading-tight">
+                        {badge.metric}
+                      </p>
+                      <p className="text-xs font-bold text-gray-800 dark:text-slate-200 mt-0.5">
+                        {badge.title}
+                      </p>
+                      <p className="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5">
+                        {badge.sub}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-sm font-bold text-gray-900 dark:text-white">
-                      {badge.title}
-                    </p>
-                    <p className="text-xs text-gray-500 dark:text-slate-300">{badge.sub}</p>
-                  </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Who I Help (Small Business Focus) */}
+      {/* Who I Help (Client Focus) */}
       <section
         id="who-i-help"
         className="py-16 bg-white dark:bg-[#081526] border-y border-gray-100 dark:border-white/10"
@@ -1139,7 +1162,7 @@ const ServicesPage: React.FC = () => {
                       Keep Money — Smart Money Management App
                     </h3>
                     <p className="mt-2.5 text-sm sm:text-base text-gray-600 dark:text-slate-300 leading-relaxed">
-                      A clean, private personal &amp; small-budget mobile app with multi-wallet
+                      A clean, private personal &amp; business finance mobile app with multi-wallet
                       tracking, monthly cycle budgets, income allocation templates, visual pie
                       analytics, and PIN / Fingerprint security.
                     </p>
@@ -1611,7 +1634,7 @@ const ServicesPage: React.FC = () => {
                     required
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Example: I run a small business and need a simple website with WhatsApp booking..."
+                    placeholder="Example: I need a modern website, booking system, or mobile app with WhatsApp integration..."
                     className="w-full rounded-xl border border-gray-300 dark:border-white/15 bg-gray-50 dark:bg-[#07111f] px-4 py-2.5 text-sm text-gray-900 dark:text-white focus:border-orange-500 focus:outline-none"
                   />
                 </div>
